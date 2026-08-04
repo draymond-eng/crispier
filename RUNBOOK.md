@@ -61,13 +61,18 @@ Every event grows a list of people + fit profiles. That's what vendors pay to st
 in front of, and it's what makes event #2 better than #1 ("we texted you — Abercrombie
 is bringing Curve Love in your size").
 
-### Accuracy upgrades, in order of effort
-1. **Fit Bar re-measures** beat self-reported numbers — treat event measurements as
+### Accuracy ladder (the tools for each rung are built)
+1. **Favorite-jeans spec** (live in the Fit Finder): the "Measure my favorite jeans"
+   tab builds a spec from a pair the guest already loves — garment truth beats size
+   charts. Validate the engine this week: measure her best pair + her body, check the
+   engine's calls, fix any offset that misses.
+2. **Fit Bar re-measures** beat self-reported numbers — treat event measurements as
    the source of truth.
-2. **Feedback loop**: after each event, ask "did the size we called work?" and adjust
-   each brand's offset from real outcomes. Ten data points per brand and the engine
-   is better than any store associate.
-3. **Later**: phone-camera measurement estimation (AI vision) — solvable when there's
+3. **Try-on outcomes** (live in the Fit Bar): after a guest tries the predicted size,
+   tap ✓ Fit / ↑ Too small / ↓ Too big on their sheet. The calibration card tallies
+   per brand and tells you when to bump an offset in `catalog.js` (3+ try-ons, majority
+   one direction). Export the try-on CSV every night — this dataset IS the moat.
+4. **Later**: phone-camera measurement estimation (AI vision) — solvable when there's
    traction; don't build it first.
 
 ---

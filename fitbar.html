@@ -74,6 +74,20 @@
   #sheetwrap{display:none}
   #sheetwrap.show{display:block}
 
+  .oc-btns{display:flex;gap:5px;flex-wrap:nowrap}
+  .oc-btn{
+    border:1.5px solid var(--line);background:transparent;color:var(--muted);
+    border-radius:8px;padding:5px 9px;font-weight:800;font-size:.78rem;white-space:nowrap;
+    transition:all .12s;
+  }
+  .oc-btn:hover{border-color:var(--champagne);color:var(--text)}
+  .oc-btn.sel-fit{background:rgba(95,203,138,.2);border-color:var(--good);color:var(--good)}
+  .oc-btn.sel-adj{background:rgba(233,196,106,.18);border-color:var(--champagne);color:var(--champagne)}
+  .cal-row{display:flex;align-items:center;gap:12px;padding:8px 4px;border-bottom:1px solid rgba(58,78,126,.5);font-size:.9rem;flex-wrap:wrap}
+  .cal-brand{font-weight:800;min-width:150px}
+  .cal-counts{color:var(--muted)}
+  .cal-suggest{font-weight:800;color:var(--champagne)}
+  .cal-suggest.ok{color:var(--good)}
   .loglist td{font-size:.86rem}
   .actions-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
   .hint{font-size:.8rem;color:var(--muted);margin-top:10px}
@@ -96,7 +110,8 @@
 
   <div class="card">
     <h2>New fitting</h2>
-    <div class="sub">Measure at the natural waist and the fullest part of the hip. Snug tape, honest numbers — the sheet does the rest.</div>
+    <div class="sub">Measure at the natural waist and the fullest part of the hip. Snug tape, honest numbers — the sheet does the rest.
+    Guest brought their favorite pair? Even better: measure the jeans flat and double it — garment truth beats body charts.</div>
     <div class="frow">
       <div class="field wide"><label>First name</label><input id="f-name" placeholder="Guest name"></div>
       <div class="field wide"><label>Email <span style="text-transform:none">(for their fit profile — optional but golden)</span></label><input id="f-email" type="email" placeholder="guest@email.com"></div>
@@ -125,7 +140,7 @@
     <div class="sub" id="sheet-sub"></div>
     <div class="tbl-scroll">
       <table>
-        <thead><tr><th>Brand</th><th>Style</th><th>Size</th><th>Notes</th></tr></thead>
+        <thead><tr><th>Brand</th><th>Style</th><th>Size</th><th>Notes</th><th>Try-on result</th></tr></thead>
         <tbody id="sheetbody"></tbody>
       </table>
     </div>
@@ -133,6 +148,16 @@
       <button class="btn" id="logbtn">✅ Log this fitting</button>
     </div>
     <div class="hint">Logging saves the guest to tonight's list on this device (name, email, measurements) so Crispier keeps the relationship after the event.</div>
+  </div>
+
+  <div class="card" id="calcard">
+    <h2>Engine calibration</h2>
+    <div class="sub">Every try-on result tunes the size engine. When a brand keeps running big or small, adjust its <code>offset</code> in <code>catalog.js</code> as suggested here.</div>
+    <div id="calbody"></div>
+    <div class="empty-log" id="emptycal">No try-on results yet. After a guest tries the predicted size, tap ✓ Fit, ↑ Too small, or ↓ Too big on their sheet.</div>
+    <div class="actions-row">
+      <button class="btn" id="exportocbtn">⬇️ Export try-on CSV</button>
+    </div>
   </div>
 
   <div class="card">
@@ -162,6 +187,7 @@ const getLog = () => JSON.parse(localStorage.getItem(LOG_KEY) || "[]");
 const setLog = l => { localStorage.setItem(LOG_KEY, JSON.stringify(l)); renderLog(); };
 
 let current = null;
+let currentSheet = [];
 
 function readForm(){
   const waist = parseFloat($("f-waist").value);
@@ -193,11 +219,17 @@ $("computebtn").addEventListener("click", () => {
     `~${current.waist}" waist · ${current.hip}" hip · ${ins.label}` +
     (current.curvy ? " · curvy profile — curve cuts flagged below" : "");
   const rows = [...sheet].sort((a,b) => (b.curveMatch?1:0)-(a.curveMatch?1:0) || a.j.brand.localeCompare(b.j.brand));
-  $("sheetbody").innerHTML = rows.map(r => `<tr>
+  currentSheet = rows;
+  $("sheetbody").innerHTML = rows.map((r,i) => `<tr>
       <td><b>${r.j.brand}</b></td>
       <td>${r.j.name}${r.curveMatch ? '<span class="curve-tag">CURVE PICK</span>' : ''}</td>
       <td><span class="sz">${r.tag}</span> <span class="us">US ${r.us}</span></td>
       <td class="note">${r.note}</td>
+      <td><div class="oc-btns">
+        <button class="oc-btn" data-i="${i}" data-oc="fit">✓ Fit</button>
+        <button class="oc-btn" data-i="${i}" data-oc="too_small">↑ Small</button>
+        <button class="oc-btn" data-i="${i}" data-oc="too_big">↓ Big</button>
+      </div></td>
     </tr>`).join("");
   $("sheetwrap").classList.add("show");
   $("sheetwrap").scrollIntoView({behavior:"smooth", block:"start"});
@@ -252,7 +284,64 @@ $("wipebtn").addEventListener("click", () => {
   if(confirm("Clear all fittings logged on this device? Export the CSV first!")) setLog([]);
 });
 
+/* ---- Try-on outcomes: the engine's ground truth ---- */
+const OC_KEY = "crispier-outcomes";
+const getOC = () => JSON.parse(localStorage.getItem(OC_KEY) || "[]");
+const setOC = l => { localStorage.setItem(OC_KEY, JSON.stringify(l)); renderCal(); };
+
+$("sheetbody").addEventListener("click", e => {
+  const b = e.target.closest(".oc-btn"); if(!b || !current) return;
+  const r = currentSheet[+b.dataset.i]; if(!r) return;
+  const rec = {
+    guest: current.name || "", brand: r.j.brand, style: r.j.name,
+    predicted: r.tag, outcome: b.dataset.oc,
+    stylist: current.stylist || "", at: new Date().toISOString(),
+  };
+  setOC([...getOC(), rec]);
+  const row = b.closest(".oc-btns");
+  row.querySelectorAll(".oc-btn").forEach(x => x.classList.remove("sel-fit","sel-adj"));
+  b.classList.add(b.dataset.oc === "fit" ? "sel-fit" : "sel-adj");
+});
+
+function renderCal(){
+  const oc = getOC();
+  $("emptycal").style.display = oc.length ? "none" : "block";
+  const byBrand = {};
+  oc.forEach(r => {
+    byBrand[r.brand] = byBrand[r.brand] || {fit:0, too_small:0, too_big:0};
+    byBrand[r.brand][r.outcome]++;
+  });
+  $("calbody").innerHTML = Object.entries(byBrand).map(([brand, c]) => {
+    const n = c.fit + c.too_small + c.too_big;
+    let verdict = `<span class="cal-suggest ok">on target so far</span>`;
+    if(n >= 3){
+      if(c.too_small / n >= 0.5) verdict = `<span class="cal-suggest">runs small — raise offset +1 in catalog.js</span>`;
+      else if(c.too_big / n >= 0.5) verdict = `<span class="cal-suggest">runs big — lower offset −1 in catalog.js</span>`;
+      else if(c.fit / n >= 0.7) verdict = `<span class="cal-suggest ok">✓ calibrated (${c.fit}/${n} fit)</span>`;
+    } else {
+      verdict = `<span class="cal-counts">need ${3-n} more try-on${3-n>1?"s":""} to judge</span>`;
+    }
+    return `<div class="cal-row"><span class="cal-brand">${brand}</span>
+      <span class="cal-counts">✓ ${c.fit} · ↑ ${c.too_small} · ↓ ${c.too_big}</span>${verdict}</div>`;
+  }).join("");
+}
+
+$("exportocbtn").addEventListener("click", () => {
+  const oc = getOC();
+  if(!oc.length) return;
+  const esc = v => `"${String(v ?? "").replace(/"/g,'""')}"`;
+  const csv = ["guest,brand,style,predicted_size,outcome,stylist,at"]
+    .concat(oc.map(r => [r.guest,r.brand,r.style,r.predicted,r.outcome,r.stylist,r.at].map(esc).join(",")))
+    .join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"}));
+  a.download = `crispier-tryons-${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
 renderLog();
+renderCal();
 </script>
 </body>
 </html>

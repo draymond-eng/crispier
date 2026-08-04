@@ -465,6 +465,7 @@
         <div class="mode-tabs" id="modetabs">
           <button data-mode="measure" class="on">I have measurements</button>
           <button data-mode="usual">I know my usual size</button>
+          <button data-mode="fav">Measure my favorite jeans</button>
         </div>
         <div id="mode-measure">
           <div class="measure-row">
@@ -475,6 +476,20 @@
           <div class="how-measure" id="howbox">
             <b>Waist:</b> wrap a soft tape where your jeans usually sit (for high-rise, that's your natural waist — the narrowest point).
             <b>Hip:</b> around the fullest part of your hips and seat, feet together. Snug tape, no sucking in — the jeans will know. 😄
+          </div>
+        </div>
+        <div id="mode-fav" style="display:none">
+          <div class="q-help" style="margin-bottom:12px">The industry's open secret: a pair you already love is a better fit spec than any size chart.
+          Lay them flat, buttoned, and measure straight across.</div>
+          <div class="measure-row">
+            <div class="measure-field"><label>Waist, flat across (in)</label><input id="in-fav-waist" type="number" inputmode="decimal" min="10" max="30" step="0.25" placeholder="e.g. 14.5"></div>
+            <div class="measure-field"><label>Hip, flat across (in)</label><input id="in-fav-hip" type="number" inputmode="decimal" min="14" max="35" step="0.25" placeholder="e.g. 20.5"></div>
+          </div>
+          <button class="link-btn" id="favhowbtn" type="button">How do I measure a pair?</button>
+          <div class="how-measure" id="favhowbox">
+            <b>Waist:</b> button them, lay flat, measure straight across the top of the waistband — corner to corner.
+            <b>Hip:</b> still flat, measure straight across at the base of the zipper fly (the widest point through the seat).
+            We double both numbers to build your spec. New jeans that match these numbers will fit like the ones you love.
           </div>
         </div>
         <div id="mode-usual" style="display:none">
@@ -794,8 +809,10 @@ $("modetabs").addEventListener("click", e => {
   [...$("modetabs").children].forEach(c => c.classList.toggle("on", c === b));
   $("mode-measure").style.display = state.mode === "measure" ? "" : "none";
   $("mode-usual").style.display = state.mode === "usual" ? "" : "none";
+  $("mode-fav").style.display = state.mode === "fav" ? "" : "none";
 });
 $("howbtn").addEventListener("click", () => $("howbox").classList.toggle("show"));
+$("favhowbtn").addEventListener("click", () => $("favhowbox").classList.toggle("show"));
 
 /* ================= The engine ================= */
 function getProfile(){
@@ -805,6 +822,13 @@ function getProfile(){
     hip = parseFloat($("in-hip").value);
     if(!waist || !hip) return null;
     curvy = (hip - waist) >= 12;
+  } else if(state.mode === "fav"){
+    const fw = parseFloat($("in-fav-waist").value);
+    const fh = parseFloat($("in-fav-hip").value);
+    if(!fw || !fh) return null;
+    waist = fw * 2; hip = fh * 2;   // flat measurements doubled = garment spec
+    curvy = (hip - waist) >= 12;
+    return {waist, hip, curvy, fromFav: true};
   } else {
     waist = parseFloat($("in-usual").value);
     if(!waist) return null;
@@ -855,7 +879,8 @@ function buildRack(){
   $("persona-name").innerHTML = `<span class="pemoji">${per.e}</span> ${per.n}`;
   $("persona-line").textContent = per.l;
   $("profilepill").innerHTML =
-    `Fitting for: <b>~${p.waist}" waist · ${p.hip}" hip</b>` +
+    (p.fromFav ? `Spec from your favorite pair: ` : `Fitting for: `) +
+    `<b>~${p.waist}" waist · ${p.hip}" hip</b>` +
     (p.curvy ? ` · <b>curvy fit</b> (hi, waist gap — we handled it)` : ``) +
     ` · ${ins.label}`;
 
