@@ -48,7 +48,7 @@ getting measured and finding nothing in her size.
 
 **A pop-up denim shopping party. Every guest is measured. Every guest came to buy jeans.**
 
-**What it is:** One evening at the Three Cities Social clubhouse. We measure every
+**What it is:** One evening at our clubhouse venue. We measure every
 guest at our Fit Bar and walk them to the racks that fit — including yours, in their
 size. Champagne, music, fitting mirrors, tailor on site.
 
@@ -73,7 +73,7 @@ your rack unless they sell. We handle the room, the guests, the fittings, the pa
 
 ## The walk-in script (30 seconds, ask for the owner)
 
-> "Hi — I'm [name], I run Three Cities Social here in town. We're throwing a denim
+> "Hi — I'm [name], I run All Things Denim. We're throwing a denim
 > shopping night at our clubhouse: we professionally measure every guest, then walk
 > them to racks in their size. I'm inviting [store] to be one of five founding
 > vendors — no fee for the first one, you keep every dollar you sell. Can I leave
@@ -84,7 +84,7 @@ Then leave the one-pager and actually follow up Thursday. The follow-up is the c
 ## The IG DM (vintage & resale sellers)
 
 > "Hey! Love your denim. We're hosting Denim Night — a pop-up shopping party at
-> Three Cities Social where every guest gets measured and matched to racks in their
+> our clubhouse venue where every guest gets measured and matched to racks in their
 > size. Looking for one great vintage rack. No table fee for the first event, you
 > keep all sales, and our crowd + your followers both show up. Want details?"
 
