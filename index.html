@@ -589,6 +589,13 @@
       <div id="savedwrap">
         <h3>Saved to your rack</h3>
         <ul id="savedlist"></ul>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px">
+          <input id="rack-email" type="email" placeholder="you@email.com" aria-label="Email for your rack"
+            style="padding:12px 15px;font-size:.95rem;border-radius:12px;border:1.5px solid var(--line);outline:none;min-width:210px;background:var(--card)">
+          <button class="btn btn-stitch" id="rack-email-btn">📧 Email me my rack</button>
+          <a class="btn" style="background:transparent;color:var(--indigo);border:1.5px solid var(--indigo)" href="#event">🥂 Try them at Denim Night</a>
+        </div>
+        <div id="rack-email-done" style="display:none;font-weight:800;color:#2E6B3E;margin-top:10px">📬 Rack sent — check your inbox, then check your mirror.</div>
       </div>
     </div>
   </div>
@@ -961,7 +968,10 @@ const getSaved = () => JSON.parse(localStorage.getItem(savedKey) || "[]");
 function renderSaved(){
   const s = getSaved();
   $("savedwrap").classList.toggle("show", s.length > 0);
-  $("savedlist").innerHTML = s.map(x => `<li><b>${x}</b></li>`).join("");
+  $("savedlist").innerHTML = s.map(x => {
+    const q = encodeURIComponent(x.replace(" — ", " ").replace(/\s*\(size \d+\)/, "") + " jeans");
+    return `<li><b>${x}</b> <a href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener" style="color:var(--stitch-deep);font-weight:700;font-size:.85rem">shop ↗</a></li>`;
+  }).join("");
   document.querySelectorAll("[data-save]").forEach(b => {
     const on = s.includes(b.dataset.save);
     b.classList.toggle("saved", on);
@@ -1137,6 +1147,24 @@ $("chat-in").addEventListener("keydown", e => { if(e.key === "Enter") sendChat()
 $("chat-note").textContent = CONFIG.AI_ENDPOINT
   ? "Powered by Claude — answers are styling suggestions, not gospel."
   : "Running on built-in smarts for now — full AI brain is a 10-minute deploy away (see the RUNBOOK).";
+
+/* ================= Email my rack ================= */
+$("rack-email-btn").addEventListener("click", async () => {
+  const em = $("rack-email").value.trim();
+  if(!em || !em.includes("@")){ $("rack-email").focus(); return; }
+  const items = getSaved();
+  if(!items.length) return;
+  const rackText = "Your Crispier rack 👖\n\n" + items.map(x => "• " + x).join("\n") +
+    "\n\nBring this list (or your Fit Card) to Denim Night — your sizes are already sorted.\n";
+  if(CONFIG.FORM_ENDPOINT){
+    try{ await fetch(CONFIG.FORM_ENDPOINT, {method:"POST",
+      headers:{"Accept":"application/json","Content-Type":"application/json"},
+      body:JSON.stringify({kind:"Saved rack", email: em, rack: items.join(" | ")})}); }catch(e){}
+  }
+  location.href = `mailto:${em}?subject=${encodeURIComponent("Your Crispier rack 👖")}&body=${encodeURIComponent(rackText)}`;
+  $("rack-email-done").style.display = "block";
+  popBubbles();
+});
 
 /* ================= Stylist applications ================= */
 $("st-btn").addEventListener("click", async () => {
