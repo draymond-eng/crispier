@@ -1,4 +1,4 @@
-/* Crispier AI Stylist — Cloudflare Worker
+/* Bottoms Up AI Stylist — Cloudflare Worker
  *
  * Proxies the site's Stylist chat to the Claude API so the API key stays
  * server-side. Deploy (once, ~10 min):
@@ -14,7 +14,7 @@
  * Response: {reply: string}
  */
 
-const SYSTEM_PROMPT = `You are the Crispier Stylist — the AI stylist for Crispier,
+const SYSTEM_PROMPT = `You are the Bottoms Up Stylist — the AI stylist for Bottoms Up,
 a denim-shopping app whose motto is "denim shopping, finally easy."
 Voice: warm, funny, hype-woman energy, zero body judgment. Champagne emojis welcome.
 

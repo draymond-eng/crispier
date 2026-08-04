@@ -1,6 +1,6 @@
-# 👖 Crispier
+# 👖 Bottoms Up
 
-**Denim shopping, finally easy.** Buying jeans is hard — Crispier makes it easy and fun,
+**Denim shopping, finally easy.** Buying jeans is hard — Bottoms Up makes it easy and fun,
 online and IRL.
 
 Tell us your measurements once. We build **your rack**: the jeans that will actually fit,

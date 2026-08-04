@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Crispier Fit Bar — Staff Tool</title>
+<title>Bottoms Up Fit Bar — Staff Tool</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23D97B33'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='30'%3E%F0%9F%93%8F%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -100,7 +100,7 @@
   <div class="head-inner">
     <div class="brand">
       <div class="brand-mark">📏</div>
-      <div><h1>The Fit Bar</h1><small>Crispier · staff tool</small></div>
+      <div><h1>The Fit Bar</h1><small>Bottoms Up · staff tool</small></div>
     </div>
     <div class="count-pill">Fittings tonight: <b id="count">0</b></div>
   </div>
@@ -147,7 +147,7 @@
     <div class="actions-row">
       <button class="btn" id="logbtn">✅ Log this fitting</button>
     </div>
-    <div class="hint">Logging saves the guest to tonight's list on this device (name, email, measurements) so Crispier keeps the relationship after the event.</div>
+    <div class="hint">Logging saves the guest to tonight's list on this device (name, email, measurements) so Bottoms Up keeps the relationship after the event.</div>
   </div>
 
   <div class="card" id="calcard">
@@ -182,7 +182,7 @@
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
-const LOG_KEY = "crispier-fitbar-log";
+const LOG_KEY = "bottomsup-fitbar-log";
 const getLog = () => JSON.parse(localStorage.getItem(LOG_KEY) || "[]");
 const setLog = l => { localStorage.setItem(LOG_KEY, JSON.stringify(l)); renderLog(); };
 
@@ -199,21 +199,21 @@ function readForm(){
     waist, hip,
     height: $("f-height").value,
     stylist: $("f-stylist").value.trim(),
-    curvy: CRISPIER.isCurvy(waist, hip),
+    curvy: BOTTOMSUP.isCurvy(waist, hip),
     at: new Date().toISOString(),
   };
 }
 
 ["f-waist","f-hip"].forEach(id => $(id).addEventListener("input", () => {
   const w = parseFloat($("f-waist").value), h = parseFloat($("f-hip").value);
-  $("curveflag").classList.toggle("show", !!(w && h && CRISPIER.isCurvy(w, h)));
+  $("curveflag").classList.toggle("show", !!(w && h && BOTTOMSUP.isCurvy(w, h)));
 }));
 
 $("computebtn").addEventListener("click", () => {
   current = readForm();
   if(!current){ $("f-waist").focus(); return; }
-  const sheet = CRISPIER.sizeSheet(current.waist, current.hip);
-  const ins = CRISPIER.INSEAMS[current.height];
+  const sheet = BOTTOMSUP.sizeSheet(current.waist, current.hip);
+  const ins = BOTTOMSUP.INSEAMS[current.height];
   $("sheet-title").textContent = current.name ? `Size sheet — ${current.name}` : "Size sheet";
   $("sheet-sub").textContent =
     `~${current.waist}" waist · ${current.hip}" hip · ${ins.label}` +
@@ -275,7 +275,7 @@ $("exportbtn").addEventListener("click", () => {
     .join("\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"}));
-  a.download = `crispier-fitbar-${new Date().toISOString().slice(0,10)}.csv`;
+  a.download = `bottomsup-fitbar-${new Date().toISOString().slice(0,10)}.csv`;
   a.click();
   URL.revokeObjectURL(a.href);
 });
@@ -285,7 +285,7 @@ $("wipebtn").addEventListener("click", () => {
 });
 
 /* ---- Try-on outcomes: the engine's ground truth ---- */
-const OC_KEY = "crispier-outcomes";
+const OC_KEY = "bottomsup-outcomes";
 const getOC = () => JSON.parse(localStorage.getItem(OC_KEY) || "[]");
 const setOC = l => { localStorage.setItem(OC_KEY, JSON.stringify(l)); renderCal(); };
 
@@ -335,7 +335,7 @@ $("exportocbtn").addEventListener("click", () => {
     .join("\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"}));
-  a.download = `crispier-tryons-${new Date().toISOString().slice(0,10)}.csv`;
+  a.download = `bottomsup-tryons-${new Date().toISOString().slice(0,10)}.csv`;
   a.click();
   URL.revokeObjectURL(a.href);
 });

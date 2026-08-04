@@ -1,4 +1,4 @@
-# Crispier RUNBOOK — how to actually run this thing
+# Bottoms Up RUNBOOK — how to actually run this thing
 
 The site is the storefront window. This is the operating manual: how to make every
 button real, how the fitting system works online and IRL, and how to throw Denim
@@ -10,8 +10,9 @@ Night 001 without losing money or your mind.
 
 ### 1a. Put it on the internet (5 min)
 Repo → **Settings → Pages → Deploy from branch → `main` / root.**
-Live at `https://draymond-eng.github.io/crispier/`.
-Later: buy `getcrispier.com` (or similar), add a `CNAME` file — same as the consultant site.
+Live at `https://draymond-eng.github.io/crispier/`. (Optional: rename the repo to
+`bottoms-up` in Settings → General — GitHub redirects the old URL automatically.)
+Later: buy `bottomsupdenim.com` (or similar), add a `CNAME` file — same as the consultant site.
 
 ### 1b. Capture signups for real (10 min)
 Right now the waitlist/RSVP fall back to opening an email draft. To capture properly:
@@ -105,7 +106,7 @@ has a stylist field) — after two events you'll know who converts.
 - **Venue:** free (the clubhouse). This is the unfair advantage — use it.
 - **Vendors pay, guests sip.** 4–6 racks. Charge each vendor a flat table fee
   ($75–150) *or* 10% of night-of sales — flat fee is simpler for 001. Vendors keep
-  their own checkout (their Square, their inventory, their returns). Crispier never
+  their own checkout (their Square, their inventory, their returns). Bottoms Up never
   touches stock.
 - **Tickets:** free RSVP for 001 (fill the room, collect emails). From 002 on, $10–15
   including first glass — people show up to what they pay for.
@@ -129,7 +130,7 @@ has a stylist field) — after two events you'll know who converts.
 ### Night of — floor plan & flow
 1. **Door:** check-in + champagne + "have you built your rack?" QR code to the site
 2. **Fit Bar:** 2 people, soft tapes, the iPad. Target: 90 seconds per fitting
-3. **Vendor racks:** around the room, size-sorted. Vendors sell, Crispier hosts
+3. **Vendor racks:** around the room, size-sorted. Vendors sell, Bottoms Up hosts
 4. **Fitting area + the good mirror:** with friends nearby — honest-mirror culture
    is the product
 5. **Exit:** "join the storefront waitlist" — catch them at peak joy

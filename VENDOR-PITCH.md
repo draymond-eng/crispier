@@ -9,7 +9,7 @@ Walk-ins beat emails; warm intros from the club beat everything.
 
 ---
 
-### 👖 DENIM NIGHT 001 — presented by Crispier
+### 👖 DENIM NIGHT 001 — presented by Bottoms Up
 
 **A pop-up denim shopping party. Every guest is measured. Every guest came to buy jeans.**
 
