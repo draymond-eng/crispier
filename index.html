@@ -623,7 +623,19 @@
             <label style="display:flex;align-items:center;gap:8px;font-size:.9rem;font-weight:700;color:var(--ink-soft)"><input type="checkbox" id="rsvp-stylist" style="width:18px;height:18px;accent-color:var(--stitch)"> Book me a free 15-min stylist session</label>
             <button class="btn btn-stitch" id="rsvp-go">Confirm</button>
           </span>
-          <a class="btn" style="background:transparent;color:var(--indigo);border:1.5px solid var(--indigo)" href="mailto:draymond@threecitiessocial.com?subject=Bottoms Up%20Denim%20Night%20—%20Vendor%20Inquiry&body=Hi%20—%20we%27d%20love%20a%20rack%20at%20Denim%20Night%20001.">Bring your brand — vendor inquiry</a>
+          <button class="btn" style="background:transparent;color:var(--indigo);border:1.5px solid var(--indigo)" id="vendorbtn">Bring your brand — vendor inquiry</button>
+        </div>
+        <div id="vendorform" style="display:none;margin-top:16px;padding:18px;background:var(--paper);border:1.5px solid var(--line);border-radius:14px">
+          <div style="font-weight:800;margin-bottom:4px">Get a rack at Denim Night 001</div>
+          <div style="font-size:.85rem;color:var(--ink-soft);margin-bottom:12px">Founding vendors pay no table fee. You bring a size-sorted rack and one person to sell; you keep 100% of sales.</div>
+          <div class="measure-row" style="margin-bottom:12px">
+            <div class="measure-field" style="max-width:230px"><label>Shop / brand</label><input id="v-name" placeholder="Shop name"></div>
+            <div class="measure-field" style="max-width:240px"><label>Email</label><input id="v-email" type="email" placeholder="you@shop.com"></div>
+            <div class="measure-field" style="max-width:190px"><label>Instagram</label><input id="v-ig" placeholder="@handle"></div>
+            <div class="measure-field" style="max-width:230px"><label>What you sell</label><input id="v-sell" placeholder="e.g. vintage Levi's, sizes 24-33"></div>
+          </div>
+          <button class="btn btn-stitch" id="v-btn">Request a rack</button>
+          <div id="v-done" style="display:none;font-weight:800;color:#2E6B3E;margin-top:10px">Request in — we'll reach out with the vendor kit. Bring a great rack.</div>
         </div>
         <div id="rsvp-done">🥂 You're on the list for Denim Night 001. We'll pour accordingly.</div>
       </div>
@@ -1125,6 +1137,24 @@ $("rack-email-btn").addEventListener("click", async () => {
   }
   location.href = `mailto:${em}?subject=${encodeURIComponent("Your Bottoms Up rack 👖")}&body=${encodeURIComponent(rackText)}`;
   $("rack-email-done").style.display = "block";
+  popBubbles();
+});
+
+/* ================= Vendor inquiries ================= */
+$("vendorbtn").addEventListener("click", () => {
+  const f = $("vendorform");
+  f.style.display = f.style.display === "none" ? "block" : "none";
+  if(f.style.display === "block") $("v-name").focus();
+});
+$("v-btn").addEventListener("click", async () => {
+  const name = $("v-name").value.trim(), em = $("v-email").value.trim();
+  if(!name){ $("v-name").focus(); return; }
+  if(!em || !em.includes("@")){ $("v-email").focus(); return; }
+  await submitSignup("Vendor inquiry", {
+    shop: name, email: em, instagram: $("v-ig").value.trim(), sells: $("v-sell").value.trim(),
+  });
+  $("v-btn").style.display = "none";
+  $("v-done").style.display = "block";
   popBubbles();
 });
 
