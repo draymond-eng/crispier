@@ -155,6 +155,12 @@ champagne.
 ($10–15 with first glass × 40–80) − ~$350 costs ≈ **$500–1,500 net per event.**
 Profitable from the second event; quarterly cadence = $2–6k/yr.
 
+**Sale Radar upkeep:** the `SALES` array at the top of `index.html`'s script holds
+current brand promos with a verified date — refresh it with a quick scan every week
+or two (delete expired entries; stale deals kill trust). The sustainable upgrade is
+an affiliate/product API (ShopStyle Collective, Sovrn) — live prices AND commission
+on every click; sign up once traffic exists.
+
 **Phase 2 — better extraction, same events:** switch vendors from flat fees to ~10%
 of sales once try-on data proves the room converts; add a sponsor ($250–1,000/night —
 "the denim event with the measured audience" is an easy sponsor sell); paid 1:1

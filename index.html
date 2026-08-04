@@ -355,6 +355,24 @@
   #wl-done{display:none;font-weight:800;color:#fff;font-size:1.05rem;margin-top:6px}
   #wl-done.show{display:block}
 
+  /* ---------- Sale radar ---------- */
+  .sale-strip{
+    background:rgba(233,196,106,.18);border:1.5px solid rgba(217,123,51,.4);
+    border-radius:10px;padding:7px 11px;font-size:.82rem;font-weight:700;color:var(--stitch-deep);
+  }
+  .radar{
+    margin-top:30px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;
+    padding:22px 24px;box-shadow:0 3px 12px rgba(27,42,74,.08);
+  }
+  .radar h3{font-family:var(--serif);font-size:1.25rem;margin-bottom:2px}
+  .radar .verified{font-size:.78rem;color:var(--ink-soft);margin-bottom:14px}
+  .radar-row{display:flex;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .radar-row:last-of-type{border-bottom:0}
+  .radar-brand{font-weight:800;min-width:130px}
+  .radar-deal{color:var(--ink-soft);font-size:.92rem;flex:1}
+  .radar-row a{color:var(--stitch-deep);font-weight:800;font-size:.85rem;white-space:nowrap}
+  .radar .fine{font-size:.76rem;color:var(--ink-soft);margin-top:12px}
+
   /* ---------- AI stylist chat ---------- */
   .chatlog{display:flex;flex-direction:column;gap:10px;max-height:380px;overflow-y:auto;margin-bottom:14px}
   .msg{max-width:85%;padding:11px 15px;border-radius:14px;font-size:.95rem;line-height:1.5}
@@ -586,6 +604,12 @@
         <a class="btn" style="background:transparent;color:var(--indigo);border:1.5px solid var(--indigo)" href="#event">Try them on at Denim Night ↓</a>
       </div>
       <div class="rack-tip">❤️ Save the ones you'd try on — your saved rack sticks around on this device.</div>
+      <div class="radar" id="radar">
+        <h3>🏷️ Sale Radar</h3>
+        <div class="verified" id="radar-date"></div>
+        <div id="radar-body"></div>
+        <div class="fine">Deals move fast — tap through to confirm before you buy. Every jean card above also has a “today's prices” link with live prices across retailers.</div>
+      </div>
       <div id="savedwrap">
         <h3>Saved to your rack</h3>
         <ul id="savedlist"></ul>
@@ -867,6 +891,25 @@ function sizeLine(j, p){
   return {tag, us, note};
 }
 
+/* Sale Radar — brand-level promos, hand-verified. Update after each scan:
+   keep entries honest and dated; delete anything expired. */
+const SALES_VERIFIED = "August 4, 2026";
+const SALES = [
+  {brand:"Old Navy", deal:"All jeans on sale + extra 30% off with code EXTRA (online, ends 8/9). Jeans from $14.", url:"https://oldnavy.gap.com/browse/women/sale?cid=26190"},
+  {brand:"American Eagle", deal:"25–40% off jeans; clearance styles from $24.99.", url:"https://www.ae.com/us/en/c/women/bottoms/jeans/cat6430041"},
+  {brand:"Levi's", deal:"15% off first order with email signup; many sale styles buy 2+ get 30% off.", url:"https://www.levi.com/US/en_US/sale/c/levi_sale_us"},
+  {brand:"Abercrombie", deal:"Annual denim sale (~25% off jeans) historically lands early–mid August — watch the sale page this week.", url:"https://www.abercrombie.com/shop/us/sale"},
+];
+const saleFor = brand => SALES.find(x => x.brand === brand);
+function renderRadar(){
+  $("radar-date").textContent = `Hand-checked ${SALES_VERIFIED} — the radar updates with each sweep.`;
+  $("radar-body").innerHTML = SALES.map(x =>
+    `<div class="radar-row"><span class="radar-brand">${x.brand}</span>
+     <span class="radar-deal">${x.deal}</span>
+     <a href="${x.url}" target="_blank" rel="noopener">shop the sale ↗</a></div>`).join("");
+}
+renderRadar();
+
 let lastRackText = "";
 let lastRack = null;   // {per, p, ranked:[{brand,name,style,tag}]} — feeds Fit Card + Stylist
 
@@ -912,6 +955,8 @@ function buildRack(){
       <div class="jean-tags">
         <span class="tag">${j.fit}</span><span class="tag">${j.rise} rise</span><span class="tag">${j.stretch === "rigid" ? "rigid" : j.stretch === "super" ? "super stretch" : "a little give"}</span>
       </div>
+      ${saleFor(j.brand) ? `<div class="sale-strip">🏷️ ${saleFor(j.brand).deal.split(".")[0]}. <a href="${saleFor(j.brand).url}" target="_blank" rel="noopener" style="color:var(--stitch-deep)">go ↗</a></div>` : ``}
+      <a href="https://www.google.com/search?tbm=shop&q=${encodeURIComponent(j.brand + " " + j.name + " jeans")}" target="_blank" rel="noopener" style="font-size:.82rem;font-weight:800;color:var(--wash)">💸 today's prices across retailers ↗</a>
       <button class="save-btn" data-save="${j.brand} — ${j.name} (size ${sz.tag})">♡ Save to my rack</button>
     </div>`;
   }).join("") || `<div style="grid-column:1/-1;text-align:center;color:var(--ink-soft);padding:30px">Nothing survived those filters — try adding a fit vibe or raising the budget.</div>`;
