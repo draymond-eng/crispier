@@ -14,8 +14,8 @@ with the right size to order in every brand. Then come try them on in person.
 - **Waist-gap intelligence** — if your hips and waist are more than ~12" apart, curve-cut
   jeans get boosted to the top of your rack
 - **Save your rack** — hearts persist on your device (localStorage, no account)
-- **Denim Nights at Three Cities Social** — pop-up events at the clubhouse: vendor racks
-  pre-sorted by size, a fit bar, and champagne on arrival
+- **Denim Nights** — open-to-everyone pop-up events (venue 001: the Three Cities Social
+  clubhouse): vendor racks pre-sorted by size, a fit bar, and champagne on arrival
 - **The Fitting Room dream** — waitlist for the future Crispier storefront: book a rack,
   champagne at the door, stylists who are a total vibe
 
