@@ -45,6 +45,40 @@
   ::selection{background:var(--stitch);color:#fff}
   .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
 
+  /* ---------- Special effects: stitching & bubbles ---------- */
+  #seam{
+    position:fixed;top:0;left:0;height:4px;width:0%;z-index:100;pointer-events:none;
+    background:repeating-linear-gradient(90deg, var(--stitch) 0 12px, transparent 12px 20px);
+  }
+  .wrap.rev > h2::after{
+    content:"";display:block;width:0;height:0;margin-top:12px;
+    border-bottom:3px dashed var(--stitch);
+    transition:width .9s cubic-bezier(.4,0,.2,1) .25s;
+  }
+  .wrap.rev.in > h2::after{width:76px}
+  .brand-left svg circle{animation:logobub 3.2s ease-in-out infinite}
+  .brand-left svg circle:nth-of-type(2){animation-delay:1s}
+  .brand-left svg circle:nth-of-type(3){animation-delay:2s}
+  @keyframes logobub{
+    0%,100%{transform:translateY(0);opacity:1}
+    50%{transform:translateY(-3px);opacity:.55}
+  }
+  #persona-name.pop{animation:personaPop .5s cubic-bezier(.3,1.4,.5,1)}
+  @keyframes personaPop{
+    0%{transform:scale(.85);opacity:0}
+    60%{transform:scale(1.05)}
+    100%{transform:none;opacity:1}
+  }
+  .venue img{transition:transform .35s ease, filter .35s ease}
+  .venue img:hover{transform:scale(1.02);filter:brightness(1.07)}
+  @media(prefers-reduced-motion:reduce){
+    #seam{display:none}
+    .wrap.rev > h2::after{width:76px;transition:none}
+    .brand-left svg circle{animation:none}
+    #persona-name.pop{animation:none}
+    .venue img{transition:none}
+  }
+
   /* ---------- Scroll reveal ---------- */
   .rev{opacity:0;transform:translateY(26px);transition:opacity .7s ease, transform .7s ease}
   .rev.in{opacity:1;transform:none}
@@ -390,6 +424,8 @@
 </style>
 </head>
 <body>
+
+<div id="seam" aria-hidden="true"></div>
 
 <div class="hero">
     <span class="hbubble" style="left:8%;width:10px;height:10px;animation-duration:11s;animation-delay:0s;opacity:0.5"></span>
@@ -914,7 +950,10 @@ function buildRack(){
 
   const ins = INSEAMS[state.height];
   const per = persona();
-  $("persona-name").innerHTML = `<span class="pemoji">${per.e}</span> ${per.n}`;
+  const pn = $("persona-name");
+  pn.classList.remove("pop"); void pn.offsetWidth;   // restart animation on rebuild
+  pn.innerHTML = `<span class="pemoji">${per.e}</span> ${per.n}`;
+  pn.classList.add("pop");
   $("persona-line").textContent = per.l;
   $("profilepill").innerHTML =
     (p.fromFav ? `Spec from your favorite pair: ` : `Fitting for: `) +
@@ -1170,6 +1209,20 @@ $("st-btn").addEventListener("click", async () => {
   $("st-done").style.display = "block";
   popBubbles();
 });
+
+/* ================= Seam scroll progress ================= */
+(function(){
+  const seam = $("seam");
+  let ticking = false;
+  function stitch(){
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - doc.clientHeight;
+    seam.style.width = (max > 0 ? (doc.scrollTop / max) * 100 : 0) + "%";
+    ticking = false;
+  }
+  addEventListener("scroll", () => { if(!ticking){ ticking = true; requestAnimationFrame(stitch); } }, {passive:true});
+  stitch();
+})();
 
 /* ================= Scroll reveal ================= */
 const io = new IntersectionObserver(es => es.forEach(e => {
