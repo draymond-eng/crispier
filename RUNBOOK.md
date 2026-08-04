@@ -115,8 +115,9 @@ has a stylist field) — after two events you'll know who converts.
 
 ### Six weeks out
 - [ ] Pick the date, put it on the site (`event-date` block in `index.html`)
-- [ ] Recruit 4–6 vendors (local boutiques, vintage denim sellers, a tailor —
-      a tailor on-site for same-night hemming is a killer add)
+- [ ] Recruit 4–6 vendors — full playbook, one-pager, scripts, and objection
+      handling in **VENDOR-PITCH.md**. Waive fees for 001 founding vendors;
+      the fee model starts at 002.
 - [ ] Formspree live so RSVPs actually collect (§1b)
 
 ### Two weeks out
