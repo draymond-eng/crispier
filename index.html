@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bottoms Up — Jeans on. Glasses up.</title>
 <meta name="description" content="Buying denim is hard. Bottoms Up makes it easy and fun: tell us your measurements, get your personalized rack of jeans — with the right size for every brand. Denim Nights at the clubhouse. Champagne at the door.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231B2A4A'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='30'%3E%F0%9F%91%96%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B2A4A'/%3E%3Cpath d='M14 20 Q16 36 32 36 Q48 36 50 20 Z' stroke='%23E9C46A' stroke-width='4' fill='none' stroke-linejoin='round'/%3E%3Cpath d='M32 36 V50 M22 52 H42' stroke='%23E9C46A' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M20 26 H44' stroke='%23D97B33' stroke-width='3' stroke-dasharray='5 4'/%3E%3C/svg%3E">
 <meta property="og:title" content="Bottoms Up — Denim shopping, finally easy">
 <meta property="og:description" content="Upload your measurements. Get your rack. Champagne at the door.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,12 +71,8 @@
   }
   .brand-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:34px;position:relative;z-index:2}
   .brand-left{display:flex;align-items:center;gap:10px}
-  .brand-mark{
-    width:40px;height:40px;border-radius:11px;background:var(--stitch);
-    display:grid;place-items:center;font-size:1.3rem;
-    box-shadow:0 4px 12px rgba(217,123,51,.4);
-  }
-  .brand-name{font-family:var(--serif);font-weight:800;font-size:1.4rem;letter-spacing:.02em}
+  .brand-name{font-family:var(--serif);font-weight:800;font-size:1.45rem;letter-spacing:.02em;line-height:1.1}
+  .brand-sub{font-size:.6rem;font-weight:800;letter-spacing:.32em;color:var(--champagne);margin-top:3px}
   .founder-chip{
     font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
     border:1.5px solid rgba(233,196,106,.55);color:var(--champagne);
@@ -408,7 +404,14 @@
   <span class="float-emoji" style="left:46%;top:8%;animation-delay:2s;font-size:1.5rem">🫧</span>
   <div class="wrap">
     <div class="brand-row">
-      <div class="brand-left"><div class="brand-mark">👖</div><div class="brand-name">Bottoms Up</div></div>
+      <div class="brand-left"><svg width="42" height="42" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M12 18 Q14 34 32 34 Q50 34 52 18 Z" stroke="#E9C46A" stroke-width="2.5" stroke-linejoin="round" fill="rgba(233,196,106,.08)"/>
+        <path d="M17 23.5 H47" stroke="#D97B33" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/>
+        <path d="M32 34 V50 M22 52 H42" stroke="#E9C46A" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="26" cy="10" r="2.2" stroke="#E9C46A" stroke-width="1.5"/>
+        <circle cx="35" cy="6.5" r="1.6" stroke="#E9C46A" stroke-width="1.5"/>
+        <circle cx="41" cy="11" r="1.3" stroke="#E9C46A" stroke-width="1.5"/>
+      </svg><div><div class="brand-name">Bottoms Up</div><div class="brand-sub">JEANS ON · GLASSES UP</div></div></div>
       <div class="founder-chip">🥂 A founder-led side project</div>
     </div>
     <h1>Buying denim is hard.<br>We're making it <em>easy — and fun.</em></h1>
@@ -1065,36 +1068,47 @@ function roundRect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,
 $("cardbtn").addEventListener("click", async () => {
   if(!lastRack) return;
   try{ await document.fonts.load("800 90px 'Playfair Display'"); }catch(e){}
-  const W = 1080, H = 1500;
+  const W = 1080, H = 1650;
   const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
   const c = cv.getContext("2d");
-  // background
   const g = c.createLinearGradient(0,0,W,H);
   g.addColorStop(0,"#1B2A4A"); g.addColorStop(1,"#121E38");
   c.fillStyle = g; c.fillRect(0,0,W,H);
-  // stitch border
   c.strokeStyle = "#D97B33"; c.lineWidth = 5; c.setLineDash([22,16]);
   roundRect(c, 36, 36, W-72, H-72, 34); c.stroke(); c.setLineDash([]);
-  // header
+  // the coupe mark: gold glass, stitch-line champagne surface
+  (function drawCoupe(cx, cy, sc){
+    c.strokeStyle = "#E9C46A"; c.lineWidth = 5*sc; c.lineCap = "round"; c.lineJoin = "round";
+    c.beginPath();
+    c.moveTo(cx-20*sc, cy);
+    c.quadraticCurveTo(cx-18*sc, cy+16*sc, cx, cy+16*sc);
+    c.quadraticCurveTo(cx+18*sc, cy+16*sc, cx+20*sc, cy);
+    c.closePath(); c.stroke();
+    c.beginPath(); c.moveTo(cx, cy+16*sc); c.lineTo(cx, cy+30*sc);
+    c.moveTo(cx-10*sc, cy+32*sc); c.lineTo(cx+10*sc, cy+32*sc); c.stroke();
+    c.save(); c.strokeStyle = "#D97B33"; c.lineWidth = 3.5*sc; c.setLineDash([7*sc,5*sc]);
+    c.beginPath(); c.moveTo(cx-13*sc, cy+5.5*sc); c.lineTo(cx+13*sc, cy+5.5*sc); c.stroke(); c.restore();
+    c.lineWidth = 3*sc;
+    [[-6,-8,4],[3,-13,3],[10,-6,2.5]].forEach(([dx,dy,r]) => {
+      c.beginPath(); c.arc(cx+dx*sc, cy+dy*sc, r*sc, 0, 7); c.stroke();
+    });
+  })(W/2, 118, 1.9);
   c.textAlign = "center";
-  c.fillStyle = "#E9C46A"; c.font = "800 34px 'Nunito Sans', sans-serif";
-  c.fillText("F I T   C A R D", W/2, 150);
-  c.fillStyle = "#F2EFE7"; c.font = "800 96px 'Playfair Display', Georgia, serif";
-  c.fillText("Bottoms Up", W/2, 260);
-  // persona
-  c.font = "90px serif"; c.fillText(lastRack.per.e, W/2, 400);
-  c.fillStyle = "#E9C46A"; c.font = "italic 700 58px 'Playfair Display', Georgia, serif";
-  c.fillText(lastRack.per.n, W/2, 486);
-  // measurements pill
+  c.fillStyle = "#E9C46A"; c.font = "800 32px 'Nunito Sans', sans-serif";
+  c.fillText("F I T   C A R D", W/2, 268);
+  c.fillStyle = "#F2EFE7"; c.font = "800 92px 'Playfair Display', Georgia, serif";
+  c.fillText("Bottoms Up", W/2, 372);
+  c.font = "82px serif"; c.fillText(lastRack.per.e, W/2, 498);
+  c.fillStyle = "#E9C46A"; c.font = "italic 700 56px 'Playfair Display', Georgia, serif";
+  c.fillText(lastRack.per.n, W/2, 578);
   c.fillStyle = "rgba(233,196,106,.14)";
-  roundRect(c, W/2-290, 530, 580, 74, 37); c.fill();
-  c.fillStyle = "#F2EFE7"; c.font = "700 36px 'Nunito Sans', sans-serif";
-  c.fillText(`~${lastRack.p.waist}" waist  ·  ${lastRack.p.hip}" hip` + (lastRack.p.curvy ? "  ·  curve fit" : ""), W/2, 580);
-  // sizes list
+  roundRect(c, W/2-290, 618, 580, 72, 36); c.fill();
+  c.fillStyle = "#F2EFE7"; c.font = "700 34px 'Nunito Sans', sans-serif";
+  c.fillText(`~${lastRack.p.waist}" waist  ·  ${lastRack.p.hip}" hip` + (lastRack.p.curvy ? "  ·  curve fit" : ""), W/2, 666);
   const rows = lastRack.ranked.slice(0, 8);
-  let y = 700;
-  c.font = "800 30px 'Nunito Sans', sans-serif"; c.fillStyle = "#9DACC9";
-  c.textAlign = "left"; c.fillText("YOUR SIZES", 110, y-34);
+  let y = 790;
+  c.font = "800 28px 'Nunito Sans', sans-serif"; c.fillStyle = "#9DACC9";
+  c.textAlign = "left"; c.fillText("YOUR SIZES", 110, y-36);
   rows.forEach(r => {
     c.fillStyle = "rgba(255,255,255,.05)";
     roundRect(c, 90, y-8, W-180, 78, 16); c.fill();
@@ -1106,12 +1120,11 @@ $("cardbtn").addEventListener("click", async () => {
     c.fillText(String(r.tag), W-130, y+44);
     y += 92;
   });
-  // footer
   c.textAlign = "center";
-  c.fillStyle = "#D97B33"; c.font = "800 28px 'Nunito Sans', sans-serif";
-  c.fillText("🥂  VALID AT EVERY DENIM NIGHT", W/2, H-130);
+  c.fillStyle = "#D97B33"; c.font = "800 27px 'Nunito Sans', sans-serif";
+  c.fillText("VALID AT EVERY DENIM NIGHT", W/2, H-128);
   c.fillStyle = "#9DACC9"; c.font = "400 24px 'Nunito Sans', sans-serif";
-  c.fillText("Show this card at any rack — they'll pull your size.", W/2, H-88);
+  c.fillText("Show this card at any rack — they'll pull your size.", W/2, H-86);
   const a = document.createElement("a");
   a.href = cv.toDataURL("image/png");
   a.download = "bottomsup-fit-card.png";
