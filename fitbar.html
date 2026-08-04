@@ -104,6 +104,7 @@
     <div class="frow">
       <div class="field"><label>Waist (in)</label><input id="f-waist" type="number" inputmode="decimal" step="0.5" min="20" max="60" placeholder="29"></div>
       <div class="field"><label>Hip (in)</label><input id="f-hip" type="number" inputmode="decimal" step="0.5" min="28" max="70" placeholder="41"></div>
+      <div class="field"><label>Stylist</label><input id="f-stylist" placeholder="Who's measuring"></div>
       <div class="field"><label>Height</label>
         <select id="f-height">
           <option value="petite">Petite (&lt;5'4")</option>
@@ -171,6 +172,7 @@ function readForm(){
     email: $("f-email").value.trim(),
     waist, hip,
     height: $("f-height").value,
+    stylist: $("f-stylist").value.trim(),
     curvy: CRISPIER.isCurvy(waist, hip),
     at: new Date().toISOString(),
   };
@@ -202,7 +204,7 @@ $("computebtn").addEventListener("click", () => {
 });
 
 $("clearbtn").addEventListener("click", () => {
-  ["f-name","f-email","f-waist","f-hip"].forEach(id => $(id).value = "");
+  ["f-name","f-email","f-waist","f-hip","f-stylist"].forEach(id => $(id).value = "");
   $("f-height").value = "average";
   $("curveflag").classList.remove("show");
   $("sheetwrap").classList.remove("show");
@@ -236,8 +238,8 @@ $("exportbtn").addEventListener("click", () => {
   const log = getLog();
   if(!log.length) return;
   const esc = v => `"${String(v ?? "").replace(/"/g,'""')}"`;
-  const csv = ["name,email,waist_in,hip_in,height,curvy,measured_at"]
-    .concat(log.map(r => [r.name,r.email,r.waist,r.hip,r.height,r.curvy?"yes":"no",r.at].map(esc).join(",")))
+  const csv = ["name,email,waist_in,hip_in,height,curvy,stylist,measured_at"]
+    .concat(log.map(r => [r.name,r.email,r.waist,r.hip,r.height,r.curvy?"yes":"no",r.stylist||"",r.at].map(esc).join(",")))
     .join("\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"}));

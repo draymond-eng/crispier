@@ -72,6 +72,28 @@ is bringing Curve Love in your size").
 
 ---
 
+## 2b. The Stylist Team
+
+The stylists are the product differentiator IRL — the "total vibe" from the original
+pitch. The site now recruits them (stylist application form) and the RSVP captures
+who wants a free 15-min session, so you know demand before you hire anyone.
+
+**Recruiting (all free channels):**
+- Boutique sales associates who are great at fitting but capped at one store's brand
+- Fashion-school students building a portfolio
+- Local stylists on Instagram with small books — Denim Night = client pipeline for them
+
+**Founding-team comp (keep it simple for 001):**
+- Flat per-event rate ($75–100) + champagne + they keep any clients they win
+- Later: paid 1:1 session bookings with rev share — but only after RSVPs prove
+  people check the "stylist session" box
+
+**Roles at 001:** Curve & Fit at the Fit Bar, Vintage/Rigid + Proportions on the
+floor, Head of Vibes at the door. Every fitting logs which stylist ran it (Fit Bar
+has a stylist field) — after two events you'll know who converts.
+
+---
+
 ## 3. Denim Night 001 — the runbook
 
 ### The model

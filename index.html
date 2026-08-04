@@ -598,6 +598,41 @@
   </div>
 </section>
 
+<section id="stylists" style="padding-top:0">
+  <div class="wrap rev">
+    <div class="kicker">The Humans — Founding Team</div>
+    <h2>The Stylists</h2>
+    <p class="lede">The app knows your size. The stylists know what to do with it. We're
+    recruiting the founding team — people who can read a fit at ten paces, tell you the
+    truth in the mirror, and keep the energy at champagne level.</p>
+    <div class="steps" style="margin-top:26px">
+      <div class="step"><div class="num">💛</div><h3>Curve &amp; Fit Specialist</h3><p>Waist gaps, proportions, the brands that actually cut for hips. The most-requested chair in the room.</p><p style="margin-top:8px;font-weight:800;color:var(--stitch-deep)">Open seat</p></div>
+      <div class="step"><div class="num">🕰️</div><h3>Vintage &amp; Rigid Denim</h3><p>501s, selvedge, break-in periods, and the tailor referrals. For guests who want jeans with a memory.</p><p style="margin-top:8px;font-weight:800;color:var(--stitch-deep)">Open seat</p></div>
+      <div class="step"><div class="num">📐</div><h3>Proportions Pro</h3><p>Petite, tall, and everything inseams. Knows every brand's length runs and which crops are secretly petite-perfect.</p><p style="margin-top:8px;font-weight:800;color:var(--stitch-deep)">Open seat</p></div>
+      <div class="step"><div class="num">🥂</div><h3>Head of Vibes</h3><p>Door, champagne, hype in the mirror. The reason people come back before they even need jeans.</p><p style="margin-top:8px;font-weight:800;color:var(--stitch-deep)">Open seat</p></div>
+    </div>
+    <div class="finder" style="margin-top:22px" id="stylist-apply">
+      <div class="q-label">Join the founding stylist team</div>
+      <div class="q-help">Work Denim Nights, build your own client book, drink the good stuff. Tell us who you are:</div>
+      <div class="measure-row" style="margin-bottom:12px">
+        <div class="measure-field" style="max-width:220px"><label>Name</label><input id="st-name" placeholder="Your name"></div>
+        <div class="measure-field" style="max-width:240px"><label>Email</label><input id="st-email" type="email" placeholder="you@email.com"></div>
+        <div class="measure-field" style="max-width:200px"><label>Instagram</label><input id="st-ig" placeholder="@handle"></div>
+        <div class="measure-field" style="max-width:230px"><label>Specialty</label>
+          <select id="st-role">
+            <option value="Curve & Fit">Curve &amp; Fit Specialist</option>
+            <option value="Vintage & Rigid">Vintage &amp; Rigid Denim</option>
+            <option value="Proportions">Proportions Pro</option>
+            <option value="Vibes">Head of Vibes</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-stitch" id="st-btn">💅 Apply to style</button>
+      <div id="st-done" style="display:none;font-weight:800;color:#2E6B3E;margin-top:10px">💌 Application in. We'll be in touch — bring your tape measure.</div>
+    </div>
+  </div>
+</section>
+
 <section id="event">
   <div class="wrap rev">
     <div class="kicker">In Real Life — Everyone's Invited</div>
@@ -627,6 +662,7 @@
           <button class="btn btn-stitch" id="rsvpbtn">🥂 Put me on the list for 001</button>
           <span id="rsvpform" style="display:none;gap:10px;flex-wrap:wrap">
             <input id="rsvp-email" type="email" placeholder="you@email.com" aria-label="Email for RSVP" style="padding:12px 15px;font-size:1rem;border-radius:12px;border:1.5px solid var(--line);outline:none;min-width:220px">
+            <label style="display:flex;align-items:center;gap:8px;font-size:.9rem;font-weight:700;color:var(--ink-soft)"><input type="checkbox" id="rsvp-stylist" style="width:18px;height:18px;accent-color:var(--stitch)"> Book me a free 15-min stylist session</label>
             <button class="btn btn-stitch" id="rsvp-go">Confirm 🥂</button>
           </span>
           <a class="btn" style="background:transparent;color:var(--indigo);border:1.5px solid var(--indigo)" href="mailto:draymond@threecitiessocial.com?subject=Crispier%20Denim%20Night%20—%20Vendor%20Inquiry&body=Hi%20—%20we%27d%20love%20a%20rack%20at%20Denim%20Night%20001.">Bring your brand — vendor inquiry</a>
@@ -925,7 +961,7 @@ $("rsvpbtn").addEventListener("click", () => {
 $("rsvp-go").addEventListener("click", async () => {
   const em = $("rsvp-email").value.trim();
   if(!em || !em.includes("@")){ $("rsvp-email").focus(); return; }
-  await submitSignup("Denim Night 001 RSVP", {email: em});
+  await submitSignup("Denim Night 001 RSVP", {email: em, stylist_session: $("rsvp-stylist").checked ? "yes" : "no"});
   localStorage.setItem("crispier-rsvp-001", em);
   $("rsvpform").style.display = "none";
   $("rsvp-done").classList.add("show");
@@ -1076,6 +1112,19 @@ $("chat-in").addEventListener("keydown", e => { if(e.key === "Enter") sendChat()
 $("chat-note").textContent = CONFIG.AI_ENDPOINT
   ? "Powered by Claude — answers are styling suggestions, not gospel."
   : "Running on built-in smarts for now — full AI brain is a 10-minute deploy away (see the RUNBOOK).";
+
+/* ================= Stylist applications ================= */
+$("st-btn").addEventListener("click", async () => {
+  const name = $("st-name").value.trim(), em = $("st-email").value.trim();
+  if(!name){ $("st-name").focus(); return; }
+  if(!em || !em.includes("@")){ $("st-email").focus(); return; }
+  await submitSignup("Stylist application", {
+    name, email: em, instagram: $("st-ig").value.trim(), specialty: $("st-role").value,
+  });
+  $("st-btn").style.display = "none";
+  $("st-done").style.display = "block";
+  popBubbles();
+});
 
 /* ================= Scroll reveal ================= */
 const io = new IntersectionObserver(es => es.forEach(e => {
