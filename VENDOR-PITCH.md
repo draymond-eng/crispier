@@ -48,7 +48,7 @@ getting measured and finding nothing in her size.
 
 **A pop-up denim shopping party. Every guest is measured. Every guest came to buy jeans.**
 
-**What it is:** One evening at our clubhouse venue. We measure every
+**What it is:** One evening at a private club downtown. We measure every
 guest at our Fit Bar and walk them to the racks that fit — including yours, in their
 size. Champagne, music, fitting mirrors, tailor on site.
 
@@ -84,7 +84,7 @@ Then leave the one-pager and actually follow up Thursday. The follow-up is the c
 ## The IG DM (vintage & resale sellers)
 
 > "Hey! Love your denim. We're hosting Denim Night — a pop-up shopping party at
-> our clubhouse venue where every guest gets measured and matched to racks in their
+> a private club downtown where every guest gets measured and matched to racks in their
 > size. Looking for one great vintage rack. No table fee for the first event, you
 > keep all sales, and our crowd + your followers both show up. Want details?"
 
