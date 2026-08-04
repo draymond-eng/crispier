@@ -22,9 +22,10 @@ Right now the waitlist/RSVP fall back to opening an email draft. To capture prop
 Every waitlist join and RSVP now lands in the Formspree dashboard + your inbox,
 tagged with which button it came from.
 
-### 1c. Turn on the AI Stylist's real brain (10 min, optional but 🔥)
-The Stylist chat already works on built-in smarts (it answers size questions from the
-fit engine). To upgrade it to a real Claude-powered stylist:
+### 1c. Backstage AI (optional, after 001)
+There's deliberately no chatbot on the site. The AI worker earns its keep backstage:
+drafting post-event follow-up emails with each guest's fit profile, and turning
+try-on CSVs into vendor reports. To deploy when you're ready:
 1. Deploy `worker/stylist.js` as a Cloudflare Worker (free) — step-by-step is at the
    top of that file.
 2. Add your Anthropic API key as the `ANTHROPIC_API_KEY` secret.

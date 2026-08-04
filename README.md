@@ -28,6 +28,14 @@ champagne at the door.
 4. **The data loop:** every event exports attendees *with fit profiles attached* —
    that's what vendors pay to stand in front of
 
+## Roadmap
+
+1. **Shipped** — Fit Finder, Your Rack, Fit Card, Sale Radar, Fit Bar, try-on calibration
+2. **Next** — Denim Night 001 (vendors via VENDOR-PITCH.md, ops via RUNBOOK.md)
+3. **Then** — fit profiles that follow guests event to event; backstage AI for
+   follow-ups and vendor reports (worker/stylist.js)
+4. **The dream** — the Bottoms Up storefront: book a rack, champagne at the door
+
 ## Run it
 
 Open `index.html`. To go live: GitHub Pages (Settings → Pages → `main` / root).
