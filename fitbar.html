@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crispier Fit Bar — Staff Tool</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23D97B33'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='30'%3E%F0%9F%93%8F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Nunito+Sans:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --indigo:#1B2A4A; --indigo-deep:#121E38; --panel:#22335A; --panel2:#2A3D69;
+    --line:#3A4E7E; --text:#EEF2FA; --muted:#9DACC9;
+    --stitch:#D97B33; --champagne:#E9C46A; --good:#5FCB8A; --bad:#E86A6A;
+    --serif:'Playfair Display',Georgia,serif; --sans:'Nunito Sans','Segoe UI',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);background:var(--indigo-deep);color:var(--text);min-height:100vh;font-size:16px;line-height:1.5}
+  button{font-family:inherit;cursor:pointer}
+  input,select{font-family:inherit}
+  .wrap{max-width:900px;margin:0 auto;padding:0 18px 80px}
+
+  header{padding:26px 18px 18px;border-bottom:2px dashed rgba(217,123,51,.5);margin-bottom:24px}
+  .head-inner{max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand-mark{width:38px;height:38px;border-radius:10px;background:var(--stitch);display:grid;place-items:center;font-size:1.2rem}
+  .brand h1{font-family:var(--serif);font-size:1.3rem}
+  .brand small{display:block;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--champagne)}
+  .count-pill{background:var(--panel);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.9rem}
+  .count-pill b{color:var(--champagne)}
+
+  .card{background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px}
+  .card h2{font-family:var(--serif);font-size:1.2rem;margin-bottom:4px}
+  .card .sub{color:var(--muted);font-size:.86rem;margin-bottom:16px}
+
+  .frow{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .field{flex:1 1 130px;max-width:220px}
+  .field.wide{max-width:340px}
+  .field label{display:block;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .field input,.field select{
+    width:100%;padding:11px 12px;font-size:1.1rem;font-weight:700;border-radius:10px;
+    border:1.5px solid var(--line);background:var(--indigo);color:var(--text);outline:none;
+  }
+  .field input:focus{border-color:var(--stitch)}
+  .btn{
+    border:0;border-radius:11px;padding:13px 24px;font-weight:800;font-size:1rem;
+    background:var(--stitch);color:#fff;transition:filter .15s;
+  }
+  .btn:hover{filter:brightness(1.1)}
+  .btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--text)}
+  .btn.small{padding:8px 14px;font-size:.85rem}
+  .btn.danger{background:transparent;border:1.5px solid var(--bad);color:var(--bad)}
+
+  .flag{
+    display:none;margin:10px 0 4px;background:rgba(233,196,106,.12);border:1.5px solid rgba(233,196,106,.4);
+    color:var(--champagne);border-radius:10px;padding:10px 14px;font-weight:700;font-size:.92rem;
+  }
+  .flag.show{display:block}
+
+  table{width:100%;border-collapse:collapse;font-size:.92rem}
+  th{
+    text-align:left;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+    padding:8px 10px;border-bottom:1.5px solid var(--line);
+  }
+  td{padding:9px 10px;border-bottom:1px solid rgba(58,78,126,.5);vertical-align:top}
+  tr:hover td{background:rgba(42,61,105,.5)}
+  .sz{font-weight:900;font-size:1.15rem;color:var(--champagne);white-space:nowrap}
+  .us{color:var(--muted);font-size:.82rem}
+  .note{font-size:.8rem;color:var(--muted)}
+  .curve-tag{display:inline-block;background:rgba(95,203,138,.15);color:var(--good);border-radius:6px;padding:1px 8px;font-size:.72rem;font-weight:800;margin-left:6px}
+  .tbl-scroll{overflow-x:auto}
+  #sheetwrap{display:none}
+  #sheetwrap.show{display:block}
+
+  .loglist td{font-size:.86rem}
+  .actions-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .hint{font-size:.8rem;color:var(--muted);margin-top:10px}
+  .empty-log{color:var(--muted);font-size:.9rem;padding:12px 4px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-inner">
+    <div class="brand">
+      <div class="brand-mark">📏</div>
+      <div><h1>The Fit Bar</h1><small>Crispier · staff tool</small></div>
+    </div>
+    <div class="count-pill">Fittings tonight: <b id="count">0</b></div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="card">
+    <h2>New fitting</h2>
+    <div class="sub">Measure at the natural waist and the fullest part of the hip. Snug tape, honest numbers — the sheet does the rest.</div>
+    <div class="frow">
+      <div class="field wide"><label>First name</label><input id="f-name" placeholder="Guest name"></div>
+      <div class="field wide"><label>Email <span style="text-transform:none">(for their fit profile — optional but golden)</span></label><input id="f-email" type="email" placeholder="guest@email.com"></div>
+    </div>
+    <div class="frow">
+      <div class="field"><label>Waist (in)</label><input id="f-waist" type="number" inputmode="decimal" step="0.5" min="20" max="60" placeholder="29"></div>
+      <div class="field"><label>Hip (in)</label><input id="f-hip" type="number" inputmode="decimal" step="0.5" min="28" max="70" placeholder="41"></div>
+      <div class="field"><label>Height</label>
+        <select id="f-height">
+          <option value="petite">Petite (&lt;5'4")</option>
+          <option value="average" selected>5'4"–5'8"</option>
+          <option value="tall">Tall (&gt;5'8")</option>
+        </select>
+      </div>
+    </div>
+    <div class="flag" id="curveflag">💛 Curvy profile (12"+ waist-to-hip) — steer them to the curve-cut racks first.</div>
+    <div class="actions-row">
+      <button class="btn" id="computebtn">📏 Compute size sheet</button>
+      <button class="btn ghost" id="clearbtn">Clear form</button>
+    </div>
+  </div>
+
+  <div class="card" id="sheetwrap">
+    <h2 id="sheet-title">Size sheet</h2>
+    <div class="sub" id="sheet-sub"></div>
+    <div class="tbl-scroll">
+      <table>
+        <thead><tr><th>Brand</th><th>Style</th><th>Size</th><th>Notes</th></tr></thead>
+        <tbody id="sheetbody"></tbody>
+      </table>
+    </div>
+    <div class="actions-row">
+      <button class="btn" id="logbtn">✅ Log this fitting</button>
+    </div>
+    <div class="hint">Logging saves the guest to tonight's list on this device (name, email, measurements) so Crispier keeps the relationship after the event.</div>
+  </div>
+
+  <div class="card">
+    <h2>Tonight's log</h2>
+    <div class="sub">Everyone measured at this device. Export before you close the bar.</div>
+    <div class="tbl-scroll">
+      <table class="loglist">
+        <thead><tr><th>#</th><th>Name</th><th>Email</th><th>W×H</th><th>Curvy</th><th></th></tr></thead>
+        <tbody id="logbody"></tbody>
+      </table>
+    </div>
+    <div class="empty-log" id="emptylog">No fittings logged yet. The night is young. 🥂</div>
+    <div class="actions-row">
+      <button class="btn" id="exportbtn">⬇️ Export CSV</button>
+      <button class="btn danger" id="wipebtn">Clear night</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="catalog.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const LOG_KEY = "crispier-fitbar-log";
+const getLog = () => JSON.parse(localStorage.getItem(LOG_KEY) || "[]");
+const setLog = l => { localStorage.setItem(LOG_KEY, JSON.stringify(l)); renderLog(); };
+
+let current = null;
+
+function readForm(){
+  const waist = parseFloat($("f-waist").value);
+  const hip = parseFloat($("f-hip").value);
+  if(!waist || !hip) return null;
+  return {
+    name: $("f-name").value.trim(),
+    email: $("f-email").value.trim(),
+    waist, hip,
+    height: $("f-height").value,
+    curvy: CRISPIER.isCurvy(waist, hip),
+    at: new Date().toISOString(),
+  };
+}
+
+["f-waist","f-hip"].forEach(id => $(id).addEventListener("input", () => {
+  const w = parseFloat($("f-waist").value), h = parseFloat($("f-hip").value);
+  $("curveflag").classList.toggle("show", !!(w && h && CRISPIER.isCurvy(w, h)));
+}));
+
+$("computebtn").addEventListener("click", () => {
+  current = readForm();
+  if(!current){ $("f-waist").focus(); return; }
+  const sheet = CRISPIER.sizeSheet(current.waist, current.hip);
+  const ins = CRISPIER.INSEAMS[current.height];
+  $("sheet-title").textContent = current.name ? `Size sheet — ${current.name}` : "Size sheet";
+  $("sheet-sub").textContent =
+    `~${current.waist}" waist · ${current.hip}" hip · ${ins.label}` +
+    (current.curvy ? " · curvy profile — curve cuts flagged below" : "");
+  const rows = [...sheet].sort((a,b) => (b.curveMatch?1:0)-(a.curveMatch?1:0) || a.j.brand.localeCompare(b.j.brand));
+  $("sheetbody").innerHTML = rows.map(r => `<tr>
+      <td><b>${r.j.brand}</b></td>
+      <td>${r.j.name}${r.curveMatch ? '<span class="curve-tag">CURVE PICK</span>' : ''}</td>
+      <td><span class="sz">${r.tag}</span> <span class="us">US ${r.us}</span></td>
+      <td class="note">${r.note}</td>
+    </tr>`).join("");
+  $("sheetwrap").classList.add("show");
+  $("sheetwrap").scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+$("clearbtn").addEventListener("click", () => {
+  ["f-name","f-email","f-waist","f-hip"].forEach(id => $(id).value = "");
+  $("f-height").value = "average";
+  $("curveflag").classList.remove("show");
+  $("sheetwrap").classList.remove("show");
+  current = null;
+  $("f-name").focus();
+});
+
+$("logbtn").addEventListener("click", () => {
+  if(!current) return;
+  setLog([...getLog(), current]);
+  $("logbtn").textContent = "✅ Logged!";
+  setTimeout(() => { $("logbtn").textContent = "✅ Log this fitting"; $("clearbtn").click(); }, 700);
+});
+
+function renderLog(){
+  const log = getLog();
+  $("count").textContent = log.length;
+  $("emptylog").style.display = log.length ? "none" : "block";
+  $("logbody").innerHTML = log.map((r,i) => `<tr>
+      <td>${i+1}</td><td>${r.name || "—"}</td><td>${r.email || "—"}</td>
+      <td>${r.waist}×${r.hip}</td><td>${r.curvy ? "💛" : ""}</td>
+      <td><button class="btn ghost small" data-del="${i}">✕</button></td>
+    </tr>`).join("");
+}
+$("logbody").addEventListener("click", e => {
+  const b = e.target.closest("[data-del]"); if(!b) return;
+  const log = getLog(); log.splice(+b.dataset.del, 1); setLog(log);
+});
+
+$("exportbtn").addEventListener("click", () => {
+  const log = getLog();
+  if(!log.length) return;
+  const esc = v => `"${String(v ?? "").replace(/"/g,'""')}"`;
+  const csv = ["name,email,waist_in,hip_in,height,curvy,measured_at"]
+    .concat(log.map(r => [r.name,r.email,r.waist,r.hip,r.height,r.curvy?"yes":"no",r.at].map(esc).join(",")))
+    .join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"}));
+  a.download = `crispier-fitbar-${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+$("wipebtn").addEventListener("click", () => {
+  if(confirm("Clear all fittings logged on this device? Export the CSV first!")) setLog([]);
+});
+
+renderLog();
+</script>
+</body>
+</html>

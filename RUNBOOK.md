@@ -1,0 +1,130 @@
+# Crispier RUNBOOK — how to actually run this thing
+
+The site is the storefront window. This is the operating manual: how to make every
+button real, how the fitting system works online and IRL, and how to throw Denim
+Night 001 without losing money or your mind.
+
+---
+
+## 1. Make the site real (30 minutes total)
+
+### 1a. Put it on the internet (5 min)
+Repo → **Settings → Pages → Deploy from branch → `main` / root.**
+Live at `https://draymond-eng.github.io/crispier/`.
+Later: buy `getcrispier.com` (or similar), add a `CNAME` file — same as the consultant site.
+
+### 1b. Capture signups for real (10 min)
+Right now the waitlist/RSVP fall back to opening an email draft. To capture properly:
+1. Create a free form at **formspree.io** (50 submissions/month free).
+2. Copy the endpoint (`https://formspree.io/f/xxxxxxx`).
+3. Paste it into `CONFIG.FORM_ENDPOINT` at the top of the script in `index.html`.
+Every waitlist join and RSVP now lands in the Formspree dashboard + your inbox,
+tagged with which button it came from.
+
+### 1c. Turn on the AI Stylist's real brain (10 min, optional but 🔥)
+The Stylist chat already works on built-in smarts (it answers size questions from the
+fit engine). To upgrade it to a real Claude-powered stylist:
+1. Deploy `worker/stylist.js` as a Cloudflare Worker (free) — step-by-step is at the
+   top of that file.
+2. Add your Anthropic API key as the `ANTHROPIC_API_KEY` secret.
+3. Paste the worker URL into `CONFIG.AI_ENDPOINT` in `index.html`.
+Cost control: the worker caps replies at 400 tokens; a busy month of chat costs
+single-digit dollars.
+
+---
+
+## 2. The Fitting System
+
+The core asset of the whole business is a **fit profile**: waist, hip, height band,
+curvy flag. Everything hangs off those four values.
+
+### Online (live today)
+- **Fit Finder** (`index.html`) → guest enters measurements → ranked rack with a
+  per-brand size (the engine encodes each brand's quirks: rigid runs small → size up,
+  Abercrombie runs generous → size down, curve cuts for 12"+ waist-to-hip difference).
+- **Fit Card** — one tap downloads a designed card (PNG) with their persona,
+  measurements, and their size in every brand on their rack. It lives in their
+  camera roll. **This is their membership card.**
+
+### IRL (live today, battle-test at 001)
+- **The Fit Bar** (`fitbar.html` — bookmark it on an iPad, it's unlisted):
+  1. Staff measures the guest properly (soft tape: natural waist + fullest hip).
+  2. Enter numbers → instant size sheet across all 20 brands, curve picks sorted first.
+  3. "Log fitting" saves name + email + measurements to the device.
+  4. End of night → **Export CSV** = your attendee list *with fit data attached*.
+     No other event in town walks away with that.
+- Guests who already have a Fit Card skip the line — racks read sizes straight off
+  their phone.
+
+### The data loop (this is the actual business)
+Every event grows a list of people + fit profiles. That's what vendors pay to stand
+in front of, and it's what makes event #2 better than #1 ("we texted you — Abercrombie
+is bringing Curve Love in your size").
+
+### Accuracy upgrades, in order of effort
+1. **Fit Bar re-measures** beat self-reported numbers — treat event measurements as
+   the source of truth.
+2. **Feedback loop**: after each event, ask "did the size we called work?" and adjust
+   each brand's offset from real outcomes. Ten data points per brand and the engine
+   is better than any store associate.
+3. **Later**: phone-camera measurement estimation (AI vision) — solvable when there's
+   traction; don't build it first.
+
+---
+
+## 3. Denim Night 001 — the runbook
+
+### The model
+- **Venue:** free (the clubhouse). This is the unfair advantage — use it.
+- **Vendors pay, guests sip.** 4–6 racks. Charge each vendor a flat table fee
+  ($75–150) *or* 10% of night-of sales — flat fee is simpler for 001. Vendors keep
+  their own checkout (their Square, their inventory, their returns). Crispier never
+  touches stock.
+- **Tickets:** free RSVP for 001 (fill the room, collect emails). From 002 on, $10–15
+  including first glass — people show up to what they pay for.
+- **Budget for 001:** champagne + plastic flutes ≈ $250, tape measures + signage ≈ $60,
+  everything else is sweat. Two vendor fees cover it. Worst case you're out one
+  date-night's money.
+
+### Six weeks out
+- [ ] Pick the date, put it on the site (`event-date` block in `index.html`)
+- [ ] Recruit 4–6 vendors (local boutiques, vintage denim sellers, a tailor —
+      a tailor on-site for same-night hemming is a killer add)
+- [ ] Formspree live so RSVPs actually collect (§1b)
+
+### Two weeks out
+- [ ] Push RSVPs: club channels, both your networks, vendors' followings (make
+      vendors post — it's their customers too)
+- [ ] Print rack size-run cards (each vendor rack labeled by size range)
+- [ ] Charge the iPad, bookmark `fitbar.html`, run 5 test fittings on friends
+
+### Night of — floor plan & flow
+1. **Door:** check-in + champagne + "have you built your rack?" QR code to the site
+2. **Fit Bar:** 2 people, soft tapes, the iPad. Target: 90 seconds per fitting
+3. **Vendor racks:** around the room, size-sorted. Vendors sell, Crispier hosts
+4. **Fitting area + the good mirror:** with friends nearby — honest-mirror culture
+   is the product
+5. **Exit:** "join the storefront waitlist" — catch them at peak joy
+
+Staffing: door 1, fit bar 2, floor/vibes 1, you two floating. Friends work for
+champagne.
+
+### Success metrics for 001
+- 40+ attendees, 25+ fittings logged, every vendor asks about 002 = smash hit
+- The CSV from the Fit Bar is the real prize regardless of sales
+
+### The morning after
+- [ ] Export + back up the Fit Bar CSV
+- [ ] Email attendees: thanks + their fit profile + "002 is coming"
+- [ ] Ask each vendor: what sold, what sizes ran out (feeds the engine's offsets)
+- [ ] Post the photos. Start the 002 vendor waitlist from inbound.
+
+---
+
+## 4. What NOT to build yet
+- ❌ Accounts/logins — the Fit Card in their camera roll is the account
+- ❌ Inventory or e-commerce — vendors' problem, stay the connective tissue
+- ❌ Native app — the site is the app until event #5 proves demand
+- ❌ AI measurement-from-photo — cool later, distraction now
+
+Ship events, collect fit profiles, let the data compound. 🥂
