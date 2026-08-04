@@ -149,6 +149,29 @@ champagne.
 
 ---
 
+## 3b. How the money works
+
+**Phase 1 — event profits (from 002):** vendor rack fees ($75–150 × 4–6) + tickets
+($10–15 with first glass × 40–80) − ~$350 costs ≈ **$500–1,500 net per event.**
+Profitable from the second event; quarterly cadence = $2–6k/yr.
+
+**Phase 2 — better extraction, same events:** switch vendors from flat fees to ~10%
+of sales once try-on data proves the room converts; add a sponsor ($250–1,000/night —
+"the denim event with the measured audience" is an easy sponsor sell); paid 1:1
+stylist sessions ($50–75, rev-shared) once RSVP checkboxes prove demand; affiliate
+links on site recommendations for passive trickle.
+
+**Phase 3 — the real business: license the format.** Denim Night is a box — fit tech,
+runbook, vendor kit, brand. Organizers in other cities run it for a license fee or
+rev share, sold through the existing Social Club Consultant funnel. Zero capex scale;
+the calibrated fit engine + fit-report playbook is what copycats can't match.
+The storefront waits until events print money repeatedly.
+
+**The one rule:** never sell the guest list. Emails + measurements are trust.
+Monetize access (vendors in the room, sponsors, aggregate fit reports) — never raw data.
+
+---
+
 ## 4. What NOT to build yet
 - ❌ Accounts/logins — the Fit Card in their camera roll is the account
 - ❌ Inventory or e-commerce — vendors' problem, stay the connective tissue
