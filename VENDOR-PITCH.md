@@ -5,6 +5,41 @@ Walk-ins beat emails; warm intros from the club beat everything.
 
 ---
 
+## Where to actually find vendors
+
+**Start with one question to the club (day one):** "Who owns, works at, or knows a
+boutique, vintage seller, or tailor?" Post it in the member group. One warm intro
+converts better than twenty cold approaches. Then work these channels:
+
+1. **Google Maps sweep (30 minutes):** search "boutique", "women's clothing",
+   "vintage clothing", and "consignment" within a 30-minute radius. List every shop
+   with 4+ stars that shows denim in its photos. That's your walk-in route — batch
+   them into one Saturday.
+2. **Instagram local search:** #[yourcity]vintage, #[yourcity]boutique,
+   #[yourcity]smallbusiness, plus the location tag on your own neighborhood. The
+   sellers with 500–5,000 followers are the sweet spot: real inventory, hungry for
+   IRL moments, and their followers become your attendees.
+3. **Other markets' vendor lists (the shortcut):** every local flea, makers market,
+   and vintage pop-up tags its vendors on Instagram. Their vendor list is public and
+   pre-vetted — those sellers already own racks, tables, and Square readers. DM the
+   denim-heavy ones.
+4. **Depop / Poshmark / Whatnot sellers filtered by your city:** online-only sellers
+   are the easiest yes in the pile — they have inventory and zero storefront, so a
+   room full of measured buyers is pure upside for them.
+5. **The tailor:** search "alterations" with 4.5+ stars near the venue. Pitch:
+   "hem jeans on-site, charge guests directly, leave with a stack of new clients."
+   Tailors almost never get marketing this good.
+6. **College fashion programs:** one email to the department. Student sellers and
+   future stylists in the same swing.
+
+**Vendor quality bar (check before confirming):** at least 25–30 pairs spanning a
+real size range (not 15 pairs of size small), an active IG (they must post the
+event), and one person who can work a table and talk fit. If a vendor only covers
+sizes 0–8, balance the room — the fastest way to lose the crowd's trust is a guest
+getting measured and finding nothing in her size.
+
+---
+
 ## The one-pager (print this, hand it to owners)
 
 ---
@@ -27,7 +62,10 @@ size. Champagne, music, fitting mirrors, tailor on site.
   what cuts they asked for. No other event gives you this.
 
 **What we need from you:** one rack of denim, size-sorted, and one person to sell.
-We handle the room, the guests, the fittings, and the party.
+One week out, send us your size run (styles + sizes you're bringing) — we use it to
+pre-pull reserved racks for our first RSVPs, which means guaranteed try-ons of YOUR
+inventory before doors open. Pulled pieces are tagged with your name and return to
+your rack unless they sell. We handle the room, the guests, the fittings, the party.
 
 **Reserve a rack:** draymond@threecitiessocial.com
 
@@ -68,4 +106,8 @@ Then leave the one-pager and actually follow up Thursday. The follow-up is the c
 - [ ] Fill remaining racks: "X is already in" + one-pager walk-ins + IG DMs
 - [ ] Land the tailor (same-night hemming — they charge guests directly)
 - [ ] Confirm each vendor: rack size range, sales setup, one staffer, arrival time
+- [ ] One week out: collect each vendor's size run (style + sizes list) for pre-pulls
 - [ ] Week-of: each vendor posts the event to their followers (give them a graphic)
+- [ ] Day-of, 3 hours before doors: pull Rack Reservations (first ~15 complete
+      RSVP fit profiles) — one rolling rack, name cards, 5–8 pairs per guest pulled
+      from vendor stock, each piece tagged with its vendor

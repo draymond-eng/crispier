@@ -128,6 +128,14 @@ has a stylist field) — after two events you'll know who converts.
 - [ ] Print rack size-run cards (each vendor rack labeled by size range)
 - [ ] Charge the iPad, bookmark `fitbar.html`, run 5 test fittings on friends
 
+### Rack Reservations (the champagne moment, capped)
+Everyone gets size-sorted racks via their Fit Card. The first ~15 RSVPs with a
+complete fit profile ALSO get a personal pre-pulled rack: 5–8 pairs pulled from
+vendor stock that afternoon, name card on a rolling rack. The RSVP form collects
+the profile; vendors send size runs a week out (see VENDOR-PITCH.md). Cap it and
+say the cap out loud — "15 rack reservations" drives early RSVPs with measurements
+attached, which is exactly the data you want before doors.
+
 ### Night of — floor plan & flow
 1. **Door:** check-in + champagne + "have you built your rack?" QR code to the site
 2. **Fit Bar:** 2 people, soft tapes, the iPad. Target: 90 seconds per fitting

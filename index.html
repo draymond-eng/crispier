@@ -610,6 +610,7 @@
           <span class="emeta">Fit Bar — get measured once, use it forever</span>
           <span class="emeta">Champagne on arrival</span>
           <span class="emeta">Open to the public — no membership needed</span>
+          <span class="emeta">Rack Reservations: first 15 RSVPs with a fit profile get their rack pre-pulled</span>
         </div>
         <p>Bring your Bottoms Up rack, try everything on with friends in the mirror telling you
         the truth, and leave with jeans that actually fit. Shopping as a night out — the way
@@ -618,6 +619,7 @@
           <button class="btn btn-stitch" id="rsvpbtn">Put me on the list for 001</button>
           <span id="rsvpform" style="display:none;gap:10px;flex-wrap:wrap">
             <input id="rsvp-email" type="email" placeholder="you@email.com" aria-label="Email for RSVP" style="padding:12px 15px;font-size:1rem;border-radius:12px;border:1.5px solid var(--line);outline:none;min-width:220px">
+            <input id="rsvp-size" placeholder="Jean size or waist × hip (optional — unlocks a pre-pulled rack)" aria-label="Your jean size or measurements" style="padding:12px 15px;font-size:.95rem;border-radius:12px;border:1.5px solid var(--line);outline:none;min-width:280px">
             <label style="display:flex;align-items:center;gap:8px;font-size:.9rem;font-weight:700;color:var(--ink-soft)"><input type="checkbox" id="rsvp-stylist" style="width:18px;height:18px;accent-color:var(--stitch)"> Book me a free 15-min stylist session</label>
             <button class="btn btn-stitch" id="rsvp-go">Confirm</button>
           </span>
@@ -1015,7 +1017,12 @@ $("rsvpbtn").addEventListener("click", () => {
 $("rsvp-go").addEventListener("click", async () => {
   const em = $("rsvp-email").value.trim();
   if(!em || !em.includes("@")){ $("rsvp-email").focus(); return; }
-  await submitSignup("Denim Night 001 RSVP", {email: em, stylist_session: $("rsvp-stylist").checked ? "yes" : "no"});
+  await submitSignup("Denim Night 001 RSVP", {
+    email: em,
+    stylist_session: $("rsvp-stylist").checked ? "yes" : "no",
+    size_info: $("rsvp-size").value.trim(),
+    fit_profile: lastRack ? `${lastRack.p.waist}x${lastRack.p.hip}` + (lastRack.p.curvy ? " curvy" : "") : "",
+  });
   localStorage.setItem("bottomsup-rsvp-001", em);
   $("rsvpform").style.display = "none";
   $("rsvp-done").classList.add("show");
