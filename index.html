@@ -324,9 +324,22 @@
   #rsvp-done.show{display:block}
   @media(max-width:620px){.event-card{grid-template-columns:1fr}.event-date{padding:20px}}
 
+  /* ---------- Venue gallery ---------- */
+  .venue{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-top:28px}
+  .venue img{
+    width:100%;height:100%;min-height:200px;max-height:320px;object-fit:cover;
+    border-radius:16px;display:block;
+    box-shadow:0 4px 14px rgba(27,42,74,.12);
+  }
+  .venue-caption{font-size:.82rem;color:var(--ink-soft);margin-top:10px;text-align:right}
+  @media(max-width:640px){.venue{grid-template-columns:1fr 1fr}.venue img:first-child{grid-column:1/-1}}
+
   /* ---------- Dream / waitlist ---------- */
   .dream{
-    background:var(--indigo);color:#EDE9DF;border-radius:24px;padding:46px 32px;
+    background:
+      linear-gradient(100deg, rgba(18,30,56,.94) 30%, rgba(27,42,74,.82)),
+      url("img/venue-corner.jpg") right center/cover;
+    color:#EDE9DF;border-radius:24px;padding:46px 32px;
     position:relative;overflow:hidden;
   }
   .dream::before{
@@ -619,6 +632,13 @@
       <div class="step"><h3>Fit Bar</h3><p>Get measured once by someone who knows what they're doing. Your Bottoms Up profile works at every rack in the room — and every event after.</p></div>
       <div class="step"><h3>House Rules</h3><p>Champagne on arrival, music on, friends in the fitting-room mirror telling you the truth. Shopping as a night out.</p></div>
     </div>
+
+    <div class="venue">
+      <img src="img/venue-hall.jpg" alt="The Three Cities Social clubhouse — lounge seating under industrial ceilings and ring lights" loading="lazy">
+      <img src="img/venue-library.jpg" alt="The clubhouse library corner with games and a dartboard" loading="lazy">
+      <img src="img/venue-lounge.jpg" alt="Lounge seating by the clubhouse windows" loading="lazy">
+    </div>
+    <div class="venue-caption">The room where it happens — the Three Cities Social clubhouse.</div>
   </div>
 </section>
 
