@@ -44,7 +44,7 @@ getting measured and finding nothing in her size.
 
 ---
 
-### 👖 DENIM NIGHT 001 — presented by Bottoms Up
+### 👖 DENIM NIGHT 001 — presented by All Things Denim
 
 **A pop-up denim shopping party. Every guest is measured. Every guest came to buy jeans.**
 

@@ -1,6 +1,6 @@
-# 👖 Bottoms Up
+# 👖 All Things Denim
 
-**Denim shopping, finally easy.** Buying jeans is hard — Bottoms Up makes it easy and fun,
+**Denim shopping, finally easy.** Buying jeans is hard — All Things Denim makes it easy and fun,
 online and IRL.
 
 Tell us your measurements once. We build **your rack**: the jeans that will actually fit,
@@ -34,7 +34,7 @@ champagne at the door.
 2. **Next** — Denim Night 001 (vendors via VENDOR-PITCH.md, ops via RUNBOOK.md)
 3. **Then** — fit profiles that follow guests event to event; backstage AI for
    follow-ups and vendor reports (worker/stylist.js)
-4. **The dream** — the Bottoms Up storefront: book a rack, champagne at the door
+4. **The dream** — the All Things Denim storefront: book a rack, champagne at the door
 
 ## Run it
 

@@ -1,4 +1,4 @@
-/* Bottoms Up shared catalog + sizing engine.
+/* All Things Denim shared catalog + sizing engine.
    Used by index.html (shopper fit finder) and fitbar.html (event staff tool).
 
    fit: straight | skinny | wide | baggy | flare
@@ -9,7 +9,7 @@
    offset: inches to ADD to true waist when picking tag size
            (positive = runs small / size up; negative = runs generous / size down)
 */
-const BOTTOMSUP = (() => {
+const ATD = (() => {
   const JEANS = [
     {brand:"Old Navy", name:"Extra High-Waisted OG Straight", fit:"straight", rise:"ultra", stretch:"some", tier:1, curve:false, offset:-1,
      why:"The best cheap workhorse straight leg in the game. Runs a touch generous.", price:"$"},

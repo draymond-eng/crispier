@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bottoms Up Fit Bar — Staff Tool</title>
+<title>All Things Denim Fit Bar — Staff Tool</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23D97B33'/%3E%3Cpath d='M14 20 H50 L47 44 L32 54 L17 44 Z' stroke='%23121E38' stroke-width='4' fill='none' stroke-linejoin='round'/%3E%3Cpath d='M20 31 Q26 38 32 31.5 Q38 38 44 31' stroke='%23121E38' stroke-width='3' fill='none' stroke-dasharray='5 4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -104,7 +104,7 @@
         <circle cx="44" cy="11" r="2.4" stroke="#E9C46A" stroke-width="1.5"/>
         <circle cx="52" cy="7.5" r="1.7" stroke="#E9C46A" stroke-width="1.5"/>
       </svg>
-      <div><h1>The Fit Bar</h1><small>Bottoms Up · staff tool</small></div>
+      <div><h1>The Fit Bar</h1><small>All Things Denim · staff tool</small></div>
     </div>
     <div class="count-pill">Fittings tonight: <b id="count">0</b></div>
   </div>
@@ -151,7 +151,7 @@
     <div class="actions-row">
       <button class="btn" id="logbtn">✅ Log this fitting</button>
     </div>
-    <div class="hint">Logging saves the guest to tonight's list on this device (name, email, measurements) so Bottoms Up keeps the relationship after the event.</div>
+    <div class="hint">Logging saves the guest to tonight's list on this device (name, email, measurements) so All Things Denim keeps the relationship after the event.</div>
   </div>
 
   <div class="card" id="calcard">
@@ -186,7 +186,7 @@
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
-const LOG_KEY = "bottomsup-fitbar-log";
+const LOG_KEY = "atd-fitbar-log";
 const getLog = () => JSON.parse(localStorage.getItem(LOG_KEY) || "[]");
 const setLog = l => { localStorage.setItem(LOG_KEY, JSON.stringify(l)); renderLog(); };
 
@@ -203,21 +203,21 @@ function readForm(){
     waist, hip,
     height: $("f-height").value,
     stylist: $("f-stylist").value.trim(),
-    curvy: BOTTOMSUP.isCurvy(waist, hip),
+    curvy: ATD.isCurvy(waist, hip),
     at: new Date().toISOString(),
   };
 }
 
 ["f-waist","f-hip"].forEach(id => $(id).addEventListener("input", () => {
   const w = parseFloat($("f-waist").value), h = parseFloat($("f-hip").value);
-  $("curveflag").classList.toggle("show", !!(w && h && BOTTOMSUP.isCurvy(w, h)));
+  $("curveflag").classList.toggle("show", !!(w && h && ATD.isCurvy(w, h)));
 }));
 
 $("computebtn").addEventListener("click", () => {
   current = readForm();
   if(!current){ $("f-waist").focus(); return; }
-  const sheet = BOTTOMSUP.sizeSheet(current.waist, current.hip);
-  const ins = BOTTOMSUP.INSEAMS[current.height];
+  const sheet = ATD.sizeSheet(current.waist, current.hip);
+  const ins = ATD.INSEAMS[current.height];
   $("sheet-title").textContent = current.name ? `Size sheet — ${current.name}` : "Size sheet";
   $("sheet-sub").textContent =
     `~${current.waist}" waist · ${current.hip}" hip · ${ins.label}` +
@@ -279,7 +279,7 @@ $("exportbtn").addEventListener("click", () => {
     .join("\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"}));
-  a.download = `bottomsup-fitbar-${new Date().toISOString().slice(0,10)}.csv`;
+  a.download = `atd-fitbar-${new Date().toISOString().slice(0,10)}.csv`;
   a.click();
   URL.revokeObjectURL(a.href);
 });
@@ -289,7 +289,7 @@ $("wipebtn").addEventListener("click", () => {
 });
 
 /* ---- Try-on outcomes: the engine's ground truth ---- */
-const OC_KEY = "bottomsup-outcomes";
+const OC_KEY = "atd-outcomes";
 const getOC = () => JSON.parse(localStorage.getItem(OC_KEY) || "[]");
 const setOC = l => { localStorage.setItem(OC_KEY, JSON.stringify(l)); renderCal(); };
 
@@ -339,7 +339,7 @@ $("exportocbtn").addEventListener("click", () => {
     .join("\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"}));
-  a.download = `bottomsup-tryons-${new Date().toISOString().slice(0,10)}.csv`;
+  a.download = `atd-tryons-${new Date().toISOString().slice(0,10)}.csv`;
   a.click();
   URL.revokeObjectURL(a.href);
 });
